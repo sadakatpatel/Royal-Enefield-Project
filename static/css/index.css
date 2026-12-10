@@ -648,6 +648,48 @@
     color: #111;
 }
 
+/* Consistent, high-contrast homepage buttons */
+.index-page .btn-primary {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #fff;
+}
+
+.index-page .btn-primary:hover {
+    background: var(--color-primary-dark);
+    border-color: var(--color-primary-dark);
+    color: #fff;
+}
+
+.index-page .btn-secondary {
+    background: #151515;
+    border-color: #151515;
+    color: #fff;
+}
+
+.index-page .btn-secondary:hover {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #fff;
+}
+
+.index-page .btn-hero-outline {
+    background: rgba(10,10,10,.18);
+    border-color: rgba(255,255,255,.82);
+    color: #fff;
+}
+
+.index-page .btn-hero-outline:hover {
+    background: #fff;
+    border-color: #fff;
+    color: #111;
+}
+
+.index-page .btn:focus-visible {
+    outline: 3px solid #c8a66a;
+    outline-offset: 3px;
+}
+
 .hero-trust {
     display: flex;
     gap: 24px;
