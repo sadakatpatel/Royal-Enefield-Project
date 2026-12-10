@@ -1,0 +1,145 @@
+{% extends 'admin/base.html' %}
+
+{% block admin_title %}Dashboard{% endblock %}
+
+{% block admin_content %}
+<div class="admin-dashboard">
+    <div class="dashboard-header">
+        <h1>Dashboard</h1>
+        <p class="dashboard-subtitle">Welcome back, {{ session.admin_username }}! Here's an overview of your showroom.</p>
+    </div>
+    
+    <div class="stats-grid">
+        <article class="stat-card">
+            <div class="stat-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+            </div>
+            <div class="stat-content">
+                <span class="stat-number">{{ bike_count }}</span>
+                <span class="stat-label">Total Models</span>
+            </div>
+            <a href="{{ url_for('admin_bikes') }}" class="stat-link">Manage <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+        </article>
+        
+        <article class="stat-card">
+            <div class="stat-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            </div>
+            <div class="stat-content">
+                <span class="stat-number">{{ pending_rides }}</span>
+                <span class="stat-label">Pending Test Rides</span>
+            </div>
+            <a href="{{ url_for('admin_bookings') }}" class="stat-link">View All <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+        </article>
+        
+        <article class="stat-card">
+            <div class="stat-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            </div>
+            <div class="stat-content">
+                <span class="stat-number">{{ unread_messages }}</span>
+                <span class="stat-label">Unread Messages</span>
+            </div>
+            <a href="{{ url_for('admin_messages') }}" class="stat-link">View All <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+        </article>
+        
+        <article class="stat-card">
+            <div class="stat-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            </div>
+            <div class="stat-content">
+                <span class="stat-number">12</span>
+                <span class="stat-label">Gallery Images</span>
+            </div>
+            <a href="{{ url_for('admin_gallery') }}" class="stat-link">Manage <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+        </article>
+    </div>
+    
+    <div class="dashboard-sections">
+        <section class="dashboard-section">
+            <div class="section-header">
+                <h2>Recent Test Ride Bookings</h2>
+                <a href="{{ url_for('admin_bookings') }}" class="btn btn-outline btn-sm">View All</a>
+            </div>
+            <div class="table-responsive">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Bike</th>
+                            <th>Date & Time</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for booking in recent_bookings %}
+                        <tr>
+                            <td>
+                                <div class="customer-info">
+                                    <span class="customer-name">{{ booking.name }}</span>
+                                    <span class="customer-contact">{{ booking.email }} | {{ booking.phone }}</span>
+                                </div>
+                            </td>
+                            <td>{{ booking.bike_name }} {{ booking.bike_model }}</td>
+                            <td>{{ booking.preferred_date.strftime('%d %b %Y') }} at {{ booking.preferred_time.strftime('%I:%M %p') }}</td>
+                            <td>
+                                <span class="status-badge status-{{ booking.status }}">{{ booking.status.title() }}</span>
+                            </td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-icon" data-action="confirm" data-id="{{ booking.id }}" aria-label="Confirm booking"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+                                    <button class="btn-icon" data-action="cancel" data-id="{{ booking.id }}" aria-label="Cancel booking"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <section class="dashboard-section">
+            <div class="section-header">
+                <h2>Recent Messages</h2>
+                <a href="{{ url_for('admin_messages') }}" class="btn btn-outline btn-sm">View All</a>
+            </div>
+            <div class="table-responsive">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Subject</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for message in recent_messages %}
+                        <tr class="{{ 'unread' if not message.is_read else '' }}">
+                            <td>{{ message.name }}</td>
+                            <td>{{ message.email }}</td>
+                            <td>{{ message.subject or 'General Inquiry' }}</td>
+                            <td>{{ message.created_at.strftime('%d %b %Y') }}</td>
+                            <td>
+                                <span class="status-badge {{ 'unread' if not message.is_read else 'read' }}">
+                                    {{ 'Unread' if not message.is_read else 'Read' }}
+                                </span>
+                            </td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-icon" data-action="read" data-id="{{ message.id }}" aria-label="Mark as read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+                                    <button class="btn-icon" data-action="delete" data-id="{{ message.id }}" aria-label="Delete message"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,259 @@
+{% extends 'base.html' %}
+
+{% block body_class %}gallery-page{% endblock %}
+
+{% block title %}Gallery - Royal Enfield Showroom{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/gallery.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="gallery-hero" aria-labelledby="gallery-title">
+    <img src="{{ url_for('static', filename='images/gallery/shared/shared-2.jpg') }}" alt="Premium Royal Enfield showroom" class="gallery-hero-image">
+    <div class="gallery-hero-overlay"></div>
+    <div class="container gallery-hero-content">
+        <span class="gallery-kicker">Royal Enfield visual journal</span>
+        <h1 id="gallery-title">Stories in<br><em>every detail.</em></h1>
+        <p>Motorcycles, roads, colours and showroom moments—captured in a premium visual experience.</p>
+        <a href="#gallery-collection" class="btn gallery-hero-btn">Explore the gallery</a>
+    </div>
+    <div class="gallery-hero-index" aria-hidden="true">Gallery / Royal Enfield</div>
+</section>
+
+<section class="gallery-intro" aria-labelledby="gallery-intro-title">
+    <div class="container gallery-intro-layout">
+        <div>
+            <span class="gallery-section-label">The Royal Enfield gallery</span>
+            <h2 id="gallery-intro-title">A cinematic view<br>of pure motorcycling.</h2>
+        </div>
+        <p>From the first line of the tank to the longest road ahead, every frame tells the story of character, craft and the ride.</p>
+    </div>
+</section>
+
+<section class="gallery-controls" aria-label="Gallery category filters">
+    <div class="container gallery-filter" role="group" aria-label="Filter gallery categories">
+        <button type="button" class="gallery-filter-btn active" data-filter="all">All gallery</button>
+        <button type="button" class="gallery-filter-btn" data-filter="bikes">Bikes</button>
+        <button type="button" class="gallery-filter-btn" data-filter="adventures">Adventures</button>
+        <button type="button" class="gallery-filter-btn" data-filter="showroom">Showroom</button>
+        <button type="button" class="gallery-filter-btn" data-filter="colours">Colours</button>
+        <button type="button" class="gallery-filter-btn" data-filter="videos">Videos</button>
+    </div>
+</section>
+
+<section class="gallery-category-section" id="gallery-collection" data-gallery-section="bikes" aria-labelledby="collection-title">
+    <div class="container">
+        <header class="gallery-section-header">
+            <div>
+                <span class="gallery-section-label">01 / Motorcycle collection</span>
+                <h2 id="collection-title">Icons in every frame</h2>
+            </div>
+            <p>Discover the silhouette, stance and character of Royal Enfield motorcycles.</p>
+        </header>
+        <div class="gallery-model-grid">
+            {% for model in model_collection %}
+            <article class="gallery-model-card" data-category="bikes" data-gallery-index="{{ loop.index0 }}">
+                <button type="button" class="gallery-card-button gallery-model-button" data-image="{{ model.image_url }}" data-title="{{ model.name }}" data-colours='{{ model.colours | tojson }}' aria-label="Open {{ model.name }} in full-screen preview">
+                    <span class="gallery-model-series">{{ model.series }}</span>
+                    <img src="{{ model.image_url }}" alt="{{ model.name }}" loading="lazy">
+                    <span class="gallery-card-shade"></span>
+                    <span class="gallery-card-copy">
+                        <small>Royal Enfield</small>
+                        <strong>{{ model.name }}</strong>
+                    </span>
+                    <span class="gallery-card-zoom" aria-hidden="true">+</span>
+                </button>
+                <div class="gallery-model-colours" aria-label="{{ model.name }} available colours">
+                    {% for colour in model.colours %}
+                    <span class="gallery-colour-chip" title="{{ colour[0] }}">
+                        <i style="--colour: {{ colour[1] }}"></i>
+                        <b>{{ colour[0] }}</b>
+                    </span>
+                    {% endfor %}
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="gallery-category-section gallery-dark-section" data-gallery-section="bikes" aria-labelledby="photography-title">
+    <div class="container">
+        <header class="gallery-section-header gallery-section-header-light">
+            <div>
+                <span class="gallery-section-label">02 / Bike photography</span>
+                <h2 id="photography-title">Front, side, rear & engine</h2>
+            </div>
+            <p>A closer look at the proportions, details and mechanical character of the Classic 350.</p>
+        </header>
+        <div class="gallery-photography-grid">
+            {% for item in gallery_items if item.section == 'photography' %}
+            <article class="gallery-photo-card" data-category="{{ item.category }}" data-gallery-index="{{ loop.index0 }}">
+                <button type="button" class="gallery-card-button" data-image="{{ item.image_url }}" data-title="{{ item.title }}" aria-label="Open {{ item.title }} in full-screen preview">
+                    <img src="{{ item.image_url }}" alt="{{ item.title }}" loading="lazy">
+                    <span class="gallery-card-shade"></span>
+                    <span class="gallery-card-copy">
+                        <small>Classic 350</small>
+                        <strong>{{ item.title }}</strong>
+                    </span>
+                    <span class="gallery-card-zoom" aria-hidden="true">+</span>
+                </button>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="gallery-category-section" data-gallery-section="adventures" aria-labelledby="adventure-title">
+    <div class="container">
+        <header class="gallery-section-header">
+            <div>
+                <span class="gallery-section-label">03 / Adventure & riding</span>
+                <h2 id="adventure-title">Made for the road beyond</h2>
+            </div>
+            <p>Rides, events and journeys that celebrate the Royal Enfield motorcycling community.</p>
+        </header>
+        <div class="gallery-adventure-grid">
+            {% for item in gallery_items if item.section == 'adventure' %}
+            <article class="gallery-adventure-card gallery-size-{{ item.size }}" data-category="{{ item.category }}" data-gallery-index="{{ loop.index0 }}">
+                <button type="button" class="gallery-card-button" data-image="{{ item.image_url }}" data-title="{{ item.title }}" aria-label="Open {{ item.title }} in full-screen preview">
+                    <img src="{{ item.image_url }}" alt="{{ item.title }}" loading="lazy">
+                    <span class="gallery-card-shade"></span>
+                    <span class="gallery-card-copy">
+                        <small>Adventure</small>
+                        <strong>{{ item.title }}</strong>
+                    </span>
+                    <span class="gallery-card-zoom" aria-hidden="true">+</span>
+                </button>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="gallery-category-section gallery-dark-section" data-gallery-section="showroom" aria-labelledby="showroom-title">
+    <div class="container">
+        <header class="gallery-section-header gallery-section-header-light">
+            <div>
+                <span class="gallery-section-label">04 / Showroom gallery</span>
+                <h2 id="showroom-title">A space made for legends</h2>
+            </div>
+            <p>Premium showroom interiors, motorcycle displays and the complete Royal Enfield experience.</p>
+        </header>
+        <div class="gallery-showroom-grid">
+            {% for item in gallery_items if item.section == 'showroom' %}
+            <article class="gallery-showroom-card gallery-size-{{ item.size }}" data-category="{{ item.category }}" data-gallery-index="{{ loop.index0 }}">
+                <button type="button" class="gallery-card-button" data-image="{{ item.image_url }}" data-title="{{ item.title }}" aria-label="Open {{ item.title }} in full-screen preview">
+                    <img src="{{ item.image_url }}" alt="{{ item.title }}" loading="lazy">
+                    <span class="gallery-card-shade"></span>
+                    <span class="gallery-card-copy">
+                        <small>Showroom</small>
+                        <strong>{{ item.title }}</strong>
+                    </span>
+                    <span class="gallery-card-zoom" aria-hidden="true">+</span>
+                </button>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="gallery-category-section" data-gallery-section="colours" aria-labelledby="colours-title">
+    <div class="container">
+        <header class="gallery-section-header">
+            <div>
+                <span class="gallery-section-label">05 / Colour gallery</span>
+                <h2 id="colours-title">A finish for every personality</h2>
+            </div>
+            <p>Signature White, Emerald Green and Stealth Black—three expressions of Classic 350.</p>
+        </header>
+        <div class="gallery-colour-grid">
+            {% for item in gallery_items if item.section == 'colours' %}
+            <article class="gallery-colour-card" data-category="{{ item.category }}" data-gallery-index="{{ loop.index0 }}">
+                <button type="button" class="gallery-card-button" data-image="{{ item.image_url }}" data-title="{{ item.title }}" aria-label="Open {{ item.title }} in full-screen preview">
+                    <img src="{{ item.image_url }}" alt="{{ item.title }}" loading="lazy">
+                    <span class="gallery-card-shade"></span>
+                    <span class="gallery-card-copy">
+                        <small>Classic 350</small>
+                        <strong>{{ item.title }}</strong>
+                    </span>
+                    <span class="gallery-card-zoom" aria-hidden="true">+</span>
+                </button>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="gallery-category-section gallery-video-section" data-gallery-section="videos" aria-labelledby="videos-title">
+    <div class="container">
+        <header class="gallery-section-header gallery-section-header-light">
+            <div>
+                <span class="gallery-section-label">06 / Promotional videos</span>
+                <h2 id="videos-title">Royal Enfield in motion</h2>
+            </div>
+            <p>Official Royal Enfield stories, custom culture and urban rides.</p>
+        </header>
+        <div class="gallery-video-grid">
+            {% for video in videos %}
+            <article class="gallery-video-card" data-category="{{ video.category }}">
+                <button type="button" class="gallery-video-button" data-video="{{ video.video_url }}" data-title="{{ video.title }}" aria-label="Play {{ video.title }}">
+                    <img src="{{ video.image_url }}" alt="{{ video.title }}" loading="lazy">
+                    <span class="gallery-video-overlay"></span>
+                    <span class="gallery-video-play" aria-hidden="true">▶</span>
+                    <span class="gallery-video-copy">
+                        <small>Official video</small>
+                        <strong>{{ video.title }}</strong>
+                        <em>{{ video.subtitle }}</em>
+                    </span>
+                </button>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="gallery-cta" aria-labelledby="gallery-cta-title">
+    <div class="container gallery-cta-content">
+        <span>Experience the motorcycle</span>
+        <h2 id="gallery-cta-title">Your story starts with a ride.</h2>
+        <a href="{{ url_for('test_ride') }}" class="btn gallery-cta-btn">Book a test ride</a>
+    </div>
+</section>
+
+<div class="gallery-lightbox" id="gallery-lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Full-screen gallery preview">
+    <button type="button" class="gallery-lightbox-close" aria-label="Close full-screen preview">&times;</button>
+    <div class="gallery-lightbox-stage" id="gallery-lightbox-stage">
+        <img id="gallery-lightbox-image" src="" alt="">
+    </div>
+    <div class="gallery-lightbox-caption">
+        <span id="gallery-lightbox-count">1 / 1</span>
+        <h2 id="gallery-lightbox-title"></h2>
+    </div>
+    <div class="gallery-lightbox-model-colours" id="gallery-lightbox-model-colours" hidden>
+        <span>Available colours</span>
+        <strong id="gallery-lightbox-selected-colour"></strong>
+        <div id="gallery-lightbox-colour-options"></div>
+    </div>
+    <button type="button" class="gallery-lightbox-nav gallery-lightbox-prev" aria-label="Previous image">←</button>
+    <button type="button" class="gallery-lightbox-nav gallery-lightbox-next" aria-label="Next image">→</button>
+    <div class="gallery-lightbox-tools">
+        <button type="button" id="gallery-zoom-out" aria-label="Zoom out">−</button>
+        <span id="gallery-zoom-value">100%</span>
+        <button type="button" id="gallery-zoom-in" aria-label="Zoom in">+</button>
+        <button type="button" id="gallery-zoom-reset" aria-label="Reset zoom">Reset</button>
+    </div>
+</div>
+
+<div class="gallery-video-lightbox" id="gallery-video-lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Promotional video player">
+    <button type="button" class="gallery-video-close" aria-label="Close video">&times;</button>
+    <div class="gallery-video-frame">
+        <iframe id="gallery-video-frame" src="" title="Royal Enfield promotional video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/gallery.js') }}"></script>
+{% endblock %}

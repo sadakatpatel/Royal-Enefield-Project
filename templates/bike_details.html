@@ -1,0 +1,207 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ bike.name }} - Royal Enfield Showroom{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/product.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="product-hero" aria-labelledby="product-title">
+    <div class="product-hero-image">
+        <img src="{{ bike.image_url }}" alt="{{ bike.name }}" loading="eager">
+    </div>
+    <div class="product-hero-overlay"></div>
+    <div class="container product-hero-layout">
+        <div class="product-hero-copy">
+            <span class="product-kicker">{{ bike.model }} / Royal Enfield</span>
+            <h1 id="product-title">{{ bike.name }}</h1>
+            <p>{{ details.get('tagline', 'Pure Motorcycling DNA') }}</p>
+            <div class="product-hero-price">
+                <span>Starting from</span>
+                <strong>₹{{ "{:,.0f}".format(bike.price) }}</strong>
+                <small>Ex-showroom · Indicative</small>
+            </div>
+            <div class="product-hero-actions">
+                <a href="{{ url_for('test_ride') }}?bike={{ bike.id }}" class="btn product-primary-btn">Book a test ride</a>
+                <button type="button" class="btn product-outline-btn" id="product-open-360">View in 360°</button>
+            </div>
+        </div>
+        <div class="product-hero-rating">
+            <strong>★ {{ bike.rating }}</strong>
+            <span>{{ bike.review_count }} rider reviews</span>
+        </div>
+    </div>
+</section>
+
+<section class="product-overview" aria-labelledby="overview-title">
+    <div class="container product-overview-grid">
+        <div class="product-overview-copy">
+            <span class="product-section-label">The motorcycle</span>
+            <h2 id="overview-title">Designed for<br>the road ahead.</h2>
+            <p>{{ bike.description }}</p>
+        </div>
+        <div class="product-overview-facts">
+            <div><span>Engine</span><strong>{{ bike.engine_cc }} cc</strong></div>
+            <div><span>Power</span><strong>{{ details.get('specs', {}).get('power', '-') }}</strong></div>
+            <div><span>Torque</span><strong>{{ details.get('specs', {}).get('torque', '-') }}</strong></div>
+            <div><span>Mileage</span><strong>{{ bike.mileage }}</strong></div>
+        </div>
+    </div>
+</section>
+
+<section class="product-viewer-section" aria-labelledby="viewer-title">
+    <div class="container product-viewer-layout">
+        <div>
+            <span class="product-section-label">360° experience</span>
+            <h2 id="viewer-title">See every angle</h2>
+            <p>Drag the motorcycle left or right to rotate through the official 360-degree frame sequence.</p>
+        </div>
+        <div class="product-360-viewer"
+             id="product-360-viewer"
+             data-frame-prefix="{{ details.get('frame_prefix', '') }}"
+             data-frame-suffix="{{ details.get('frame_suffix', '.png') }}"
+             data-frame-start="{{ details.get('frame_start', 1) }}"
+             data-frame-pad="{{ details.get('frame_pad', 0) }}"
+             data-frame-count="{{ details.get('frame_count', 36) }}">
+            <img id="product-360-image" src="{{ bike.image_url }}" alt="{{ bike.name }} 360 degree view">
+            <span class="product-360-hint">Drag to rotate</span>
+            <div class="product-360-controls">
+                <button type="button" id="product-360-left" aria-label="Rotate left">←</button>
+                <span id="product-360-status">Frame 1 / 36</span>
+                <button type="button" id="product-360-right" aria-label="Rotate right">→</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="product-gallery-section" aria-labelledby="gallery-title">
+    <div class="container">
+        <header class="product-gallery-header">
+            <div>
+                <span class="product-section-label">Image gallery</span>
+                <h2 id="gallery-title">Choose your colour</h2>
+            </div>
+            <p>Select a colour to see the motorcycle in a different finish.</p>
+        </header>
+        <div class="product-gallery">
+            <div class="product-gallery-main">
+                <img id="product-gallery-main-image" src="{{ details.get('gallery', [bike.image_url])[0] }}" alt="{{ bike.name }} selected colour">
+            </div>
+            <div class="product-gallery-thumbs" role="group" aria-label="Motorcycle colour gallery">
+                {% for image in details.get('gallery', [bike.image_url]) %}
+                <button type="button" class="product-gallery-thumb {% if loop.first %}active{% endif %}" data-image="{{ image }}" aria-label="View colour {{ loop.index }}">
+                    <img src="{{ image }}" alt="" loading="lazy">
+                    <span>{{ bike.color_options[loop.index0] if bike.color_options|length > loop.index0 else 'Colour ' ~ loop.index }}</span>
+                </button>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="product-variants" aria-labelledby="variants-title">
+    <div class="container">
+        <header class="product-variants-header">
+            <div>
+                <span class="product-section-label">Variants & pricing</span>
+                <h2 id="variants-title">Choose your specification</h2>
+            </div>
+            <p>Indicative showroom pricing. Final on-road price depends on location and selected accessories.</p>
+        </header>
+        <div class="product-variant-grid">
+            {% for variant in details.get('variants', []) %}
+            <article class="product-variant-card {% if loop.first %}featured{% endif %}">
+                <span class="product-variant-label">{{ variant.label }}</span>
+                <h3>{{ variant.name }}</h3>
+                <strong>₹{{ "{:,.0f}".format(bike.price + variant.price_offset) }}</strong>
+                <small>Indicative ex-showroom</small>
+                <ul>
+                    <li>{{ bike.engine_cc }} cc J-platform engine</li>
+                    <li>{{ details.get('specs', {}).get('brakes', 'Disc brakes') }}</li>
+                    <li>Royal Enfield standard warranty</li>
+                </ul>
+                <a href="{{ url_for('test_ride') }}?bike={{ bike.id }}" class="btn product-variant-btn">Enquire about this variant</a>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="product-specifications" aria-labelledby="specifications-title">
+    <div class="container product-spec-grid">
+        <div class="product-spec-copy">
+            <span class="product-section-label">Detailed specifications</span>
+            <h2 id="specifications-title">Every detail,<br>made to matter.</h2>
+            <p>Core performance and ergonomic details for the {{ bike.name }}.</p>
+        </div>
+        <div class="product-spec-table">
+            <div><span>Engine</span><strong>{{ bike.engine_cc }} cc, Single Cylinder</strong></div>
+            <div><span>Power</span><strong>{{ details.get('specs', {}).get('power', '-') }}</strong></div>
+            <div><span>Torque</span><strong>{{ details.get('specs', {}).get('torque', '-') }}</strong></div>
+            <div><span>Mileage</span><strong>{{ bike.mileage }}</strong></div>
+            <div><span>Kerb weight</span><strong>{{ details.get('specs', {}).get('weight', '-') }}</strong></div>
+            <div><span>Seat height</span><strong>{{ details.get('specs', {}).get('seat_height', '-') }}</strong></div>
+            <div><span>Fuel tank</span><strong>{{ details.get('specs', {}).get('tank', '-') }}</strong></div>
+            <div><span>Braking</span><strong>{{ details.get('specs', {}).get('brakes', '-') }}</strong></div>
+        </div>
+    </div>
+</section>
+
+<section class="product-purpose" aria-labelledby="purpose-title">
+    <div class="container product-purpose-layout">
+        <div>
+            <span class="product-section-label product-section-label-light">Riding purpose</span>
+            <h2 id="purpose-title">Made for your kind of road.</h2>
+        </div>
+        <div class="product-purpose-card">
+            <span>{{ details.get('purpose', [])|join(' / ')|title }}</span>
+            <p>{% if 'city' in details.get('purpose', []) %}Compact proportions, responsive handling and easy control make this an excellent everyday city motorcycle.{% elif 'touring' in details.get('purpose', []) %}A relaxed riding position and classic road presence make this motorcycle well suited to long-distance touring.{% else %}A balanced motorcycle for everyday roads and memorable journeys.{% endif %}</p>
+            <a href="{{ url_for('test_ride') }}?bike={{ bike.id }}" class="btn product-purpose-btn">Experience it on a test ride</a>
+        </div>
+    </div>
+</section>
+
+<section class="product-dealer" aria-labelledby="dealer-title">
+    <div class="container product-dealer-layout">
+        <div>
+            <span class="product-section-label">Dealership information</span>
+            <h2 id="dealer-title">Visit our showroom</h2>
+            <p>Get variant guidance, colour availability, finance options and a personal test ride appointment.</p>
+        </div>
+        <div class="product-dealer-details">
+            <div><small>Address</small><strong>Royal Enfield Showroom, MG Road, Bangalore</strong></div>
+            <div><small>Hours</small><strong>Mon–Sun · 9:30 AM–7:30 PM</strong></div>
+            <div><small>Call</small><strong>+91 98765 43210</strong></div>
+        </div>
+    </div>
+</section>
+
+<section class="product-related" aria-labelledby="related-title">
+    <div class="container">
+        <header class="product-related-header">
+            <div>
+                <span class="product-section-label">More motorcycles</span>
+                <h2 id="related-title">You may also like</h2>
+            </div>
+            <a href="{{ url_for('models') }}">View all models →</a>
+        </header>
+        <div class="product-related-grid">
+            {% for related in related_bikes %}
+            <a href="{{ url_for('bike_details', bike_id=related.id) }}" class="product-related-card">
+                <img src="{{ related.image_url }}" alt="{{ related.name }}" loading="lazy">
+                <div>
+                    <span>{{ related.model }}</span>
+                    <h3>{{ related.name }}</h3>
+                    <strong>₹{{ "{:,.0f}".format(related.price) }}</strong>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/product.js') }}"></script>
+{% endblock %}

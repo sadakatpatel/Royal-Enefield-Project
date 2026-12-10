@@ -1,0 +1,419 @@
+@media (max-width: 1440px) {
+    :root { --container-max: 1200px; }
+    h1 { font-size: clamp(2.5rem, 4.5vw, 3.5rem); }
+    h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); }
+}
+
+@media (max-width: 1280px) {
+    :root { --container-max: 100%; --container-padding: 32px; }
+    .hero-content { padding: 0 24px; }
+}
+
+@media (max-width: 1024px) {
+    :root { --container-padding: 24px; }
+    
+    .nav-menu {
+        position: fixed;
+        top: var(--header-height);
+        left: 0;
+        right: 0;
+        background: var(--color-white);
+        flex-direction: column;
+        padding: 24px;
+        gap: 16px;
+        border-bottom: 1px solid var(--color-light-gray);
+        transform: translateY(-100%);
+        opacity: 0;
+        visibility: hidden;
+        transition: all var(--transition-normal);
+        box-shadow: var(--shadow-lg);
+    }
+    
+    .nav-menu.open {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+    
+    .nav-list {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .nav-link {
+        width: 100%;
+        text-align: center;
+        padding: 16px 24px;
+        font-size: 1.125rem;
+    }
+    
+    .nav-actions {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 8px;
+    }
+    
+    .hamburger { display: flex; z-index: 1001; }
+    
+    .hero-content { text-align: center; }
+    .hero-actions { justify-content: center; flex-wrap: wrap; }
+    
+    .bikes-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+    
+    .bike-card { max-width: 100%; }
+    
+    .legacy-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .legacy-image { order: -1; }
+    
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .about-image { order: -1; }
+    
+    .models-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .video-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .test-ride-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .specs-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .color-options { justify-content: center; }
+    
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-brand { grid-column: span 2; max-width: none; }
+    
+    .admin-sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 280px;
+        transform: translateX(-100%);
+        z-index: 1100;
+        transition: transform var(--transition-normal);
+    }
+    
+    .admin-sidebar.open { transform: translateX(0); }
+    
+    .admin-main { margin-left: 0; }
+    
+    .sidebar-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.5);
+        z-index: 1099;
+        opacity: 0;
+        visibility: hidden;
+        transition: all var(--transition-normal);
+    }
+    
+    .sidebar-overlay.open { opacity: 1; visibility: visible; }
+    
+    .modal-content { margin: 16px; max-height: calc(100vh - 32px); }
+    .modal-lg { max-width: calc(100% - 32px); }
+    
+    .table-responsive { border-radius: var(--radius-md); }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --header-height: 70px;
+        --container-padding: 16px;
+    }
+    
+    html { font-size: 14px; }
+    
+    .logo-text { font-size: 1.25rem; }
+    .logo-img { height: 32px; }
+    
+    .page-hero { min-height: 35vh; padding: 40px 0; }
+    .page-title { font-size: 2rem; }
+    .page-subtitle { font-size: 1rem; }
+    
+    .section-header { margin-bottom: 32px; }
+    .section-title { font-size: 1.75rem; }
+    .section-subtitle { font-size: 1rem; }
+    
+    .hero-title { font-size: 2.5rem; }
+    .hero-subtitle { font-size: 1.125rem; }
+    
+    .bikes-grid,
+    .models-grid,
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .bike-card,
+    .model-card,
+    .gallery-item { max-width: 100%; }
+    
+    .legacy-stats {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 24px;
+    }
+    
+    .stat { text-align: center; }
+    
+    .timeline::before { left: 20px; }
+    .timeline-item { padding-left: 50px; }
+    .timeline-marker { left: 12px; }
+    
+    .values-grid { grid-template-columns: 1fr; }
+    
+    .form-row { flex-direction: column; gap: 0; }
+    
+    .modal-content { border-radius: var(--radius-lg); }
+    .modal-close { top: 12px; right: 12px; width: 40px; height: 40px; }
+    
+    .gallery-modal-content { padding: 0; }
+    .modal-nav { width: 44px; height: 44px; }
+    
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-brand { grid-column: auto; text-align: center; }
+    .footer-brand .social-links { justify-content: center; }
+    .footer-links { text-align: center; }
+    .footer-contact address { text-align: center; }
+    .footer-contact p { justify-content: center; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .footer-legal { flex-wrap: wrap; justify-content: center; }
+    
+    .btn { padding: 12px 20px; font-size: 0.875rem; }
+    .btn-lg { padding: 14px 28px; font-size: 1rem; }
+    
+    .admin-header { padding: 0 16px; }
+    .header-search { display: none; }
+    
+    .admin-page { padding: 16px; }
+    .page-header h1 { font-size: 1.5rem; }
+    
+    .filters-bar { flex-wrap: wrap; gap: 12px; }
+    .filter-group { flex: 1; min-width: 150px; }
+    
+    .admin-table th:nth-child(3),
+    .admin-table th:nth-child(7),
+    .admin-table td:nth-child(3),
+    .admin-table td:nth-child(7) { display: none; }
+    
+    .action-buttons { flex-wrap: wrap; gap: 8px; }
+}
+
+@media (max-width: 640px) {
+    :root { --container-padding: 12px; }
+    
+    .hero-title { font-size: 2rem; }
+    .hero-actions { flex-direction: column; width: 100%; }
+    .hero-actions .btn { width: 100%; }
+    
+    .bike-hero-content { text-align: center; }
+    .bike-hero-actions { flex-direction: column; width: 100%; }
+    .bike-hero-actions .btn { width: 100%; }
+    
+    .specs-cards { gap: 12px; }
+    .spec-card { padding: 16px; }
+    
+    .color-options { flex-wrap: wrap; }
+    
+    .test-ride-form { padding: 20px; }
+    
+    .process-steps { gap: 24px; }
+    .process-step { text-align: center; }
+    
+    .faq-question { font-size: 0.9375rem; padding: 16px; }
+    
+    .modal-content { margin: 8px; max-height: calc(100vh - 16px); }
+    .modal-title { font-size: 1.25rem; }
+    
+    .stat-card { padding: 20px; }
+    .stat-number { font-size: 2rem; }
+    
+    .dashboard-sections { gap: 24px; }
+}
+
+@media (max-width: 480px) {
+    html { font-size: 13px; }
+    
+    .logo-text { display: none; }
+    .logo-img { height: 28px; }
+    
+    .nav-link { padding: 12px 16px; font-size: 1rem; }
+    
+    .hero-title { font-size: 1.75rem; }
+    
+    .page-title { font-size: 1.75rem; }
+    
+    .section-title { font-size: 1.5rem; }
+    
+    .stat { padding: 0 12px; }
+    .stat-number { font-size: 1.75rem; }
+    
+    .btn { padding: 10px 16px; font-size: 0.8125rem; }
+    .btn-lg { padding: 12px 24px; font-size: 0.9375rem; }
+    
+    .gallery-item-info { padding: 12px; }
+    
+    .contact-method { flex-direction: column; text-align: center; gap: 8px; }
+    
+    .modal-nav { display: none; }
+    
+    .footer-legal { flex-direction: column; gap: 8px; }
+}
+
+@media (min-width: 1025px) {
+    .hamburger { display: none !important; }
+    .nav-menu { display: flex !important; transform: none !important; opacity: 1 !important; visibility: visible !important; }
+    .admin-sidebar { transform: none !important; }
+    .sidebar-overlay { display: none !important; }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .models-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1025px) and (max-width: 1280px) {
+    .models-grid { grid-template-columns: repeat(3, 1fr); }
+    .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 1281px) {
+    .models-grid { grid-template-columns: repeat(3, 1fr); }
+    .gallery-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .btn:hover,
+    .nav-link:hover,
+    .card:hover,
+    .hover-lift:hover,
+    .hover-scale:hover,
+    .hover-glow:hover,
+    .social-link:hover {
+        transform: none;
+        box-shadow: none;
+        background: none;
+    }
+    
+    .btn:active {
+        transform: scale(0.98);
+    }
+    
+    .gallery-item-overlay,
+    .bike-card-overlay,
+    .model-card-overlay {
+        opacity: 1;
+        visibility: visible;
+        background: rgba(0,0,0,0.5);
+    }
+}
+
+@media (prefers-contrast: high) {
+    :root {
+        --color-primary: #b00020;
+        --color-secondary: #000000;
+        --color-text: #000000;
+        --color-light-gray: #cccccc;
+    }
+    
+    .btn { border-width: 3px; }
+    .nav-link { border: 2px solid transparent; }
+    .nav-link:focus-visible,
+    .nav-link.active { border-color: var(--color-primary); }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-white: #1a1a2e;
+        --color-off-white: #16213e;
+        --color-light-gray: #2a2a4a;
+        --color-medium-gray: #6a6a8a;
+        --color-dark-gray: #8a8aab;
+        --color-text: #eaeaea;
+        --color-text-light: #babaca;
+        --color-text-muted: #8a8aab;
+    }
+    
+    body { background: var(--color-white); color: var(--color-text); }
+    
+    .header { background: rgba(26, 26, 46, 0.95); border-bottom-color: var(--color-light-gray); }
+    .header.scrolled { background: rgba(26, 26, 46, 0.98); }
+    
+    .logo-text { color: var(--color-white); }
+    
+    .nav-link { color: var(--color-text-light); }
+    .nav-link:hover,
+    .nav-link.active { background: rgba(196, 30, 58, 0.2); color: var(--color-primary-light); }
+    
+    .card { background: var(--color-off-white); }
+    
+    .footer { background: #0f0f1a; }
+    
+    .footer-links a { color: var(--color-medium-gray); }
+    .footer-links a:hover { color: var(--color-accent); }
+    
+    .footer-contact p { color: var(--color-medium-gray); }
+    
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        background: var(--color-off-white);
+        border-color: var(--color-light-gray);
+        color: var(--color-text);
+    }
+    
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+        border-color: var(--color-primary);
+    }
+    
+    .admin-table { background: var(--color-off-white); }
+    .admin-table th { background: var(--color-light-gray); }
+    .admin-table tr:hover { background: var(--color-light-gray); }
+    
+    .modal-content { background: var(--color-off-white); }
+    .modal-close { background: rgba(255,255,255,0.1); }
+    .modal-close:hover { background: rgba(255,255,255,0.2); }
+}
+
+.print-only { display: none; }
+
+@media print {
+    .header, .footer, .btn, .nav-menu, .hamburger, .modal, .flash-messages { display: none !important; }
+    .page-hero { margin-top: 0; min-height: auto; }
+    .print-only { display: block !important; }
+    body { font-size: 12pt; line-height: 1.5; }
+    a { text-decoration: none; color: #000; }
+    .container { max-width: 100%; padding: 0; }
+    .card { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
+}

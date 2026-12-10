@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+
+{% block title %}About Us - Royal Enfield Showroom{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/about.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="about-hero" aria-labelledby="about-page-title">
+    <img src="{{ url_for('static', filename='images/about/about-banner.jpg') }}" alt="Royal Enfield motorcycle on an open road" class="about-hero-image">
+    <div class="about-hero-overlay"></div>
+    <div class="container about-hero-content">
+        <span class="about-kicker">Since 1901</span>
+        <h1 id="about-page-title">A legacy made<br>to be ridden.</h1>
+        <p>More than a motorcycle—Royal Enfield is a story of craft, character and journeys that stay with you.</p>
+        <a href="{{ url_for('models') }}" class="btn about-hero-btn">Explore motorcycles</a>
+    </div>
+    <div class="about-hero-index" aria-hidden="true">Royal Enfield / About</div>
+</section>
+
+<section class="about-intro" aria-labelledby="about-intro-title">
+    <div class="container about-intro-grid">
+        <div class="about-intro-heading">
+            <span class="about-section-label">Our story</span>
+            <h2 id="about-intro-title">Built with purpose.<br>Ridden with soul.</h2>
+        </div>
+        <div class="about-intro-copy">
+            <p class="about-lead">Royal Enfield began in 1901 and grew into one of the world's most loved motorcycle brands.</p>
+            <p>From the first machines in Redditch to the rugged Bullet in India, every chapter has carried the same spirit: honest engineering, timeless design and the freedom to explore.</p>
+            <p>Today, our motorcycles blend classic character with modern reliability—made for everyday roads, long highways and unforgettable journeys.</p>
+        </div>
+    </div>
+</section>
+
+<section class="about-history" aria-labelledby="history-title">
+    <div class="container about-history-grid">
+        <div class="about-history-image about-reveal">
+            <img src="{{ url_for('static', filename='images/about/history.jpg') }}" alt="Royal Enfield heritage and 1901 story" loading="lazy">
+            <span>1901 — Present</span>
+        </div>
+        <div class="about-history-copy about-reveal">
+            <span class="about-section-label">Our heritage</span>
+            <h2 id="history-title">A century of pure motorcycling</h2>
+            <p>In 1955, the Indian government chose Royal Enfield for border patrols. The Bullet became a symbol of rugged reliability and began an enduring relationship with riders across India.</p>
+            <p>That heritage continues through our modern J-platform motorcycles—crafted to feel familiar, yet refined for today's roads.</p>
+            <div class="about-stats">
+                <div><strong data-about-count="123">123</strong><span>Years of heritage</span></div>
+                <div><strong data-about-count="80">80</strong><span>Countries worldwide</span></div>
+                <div><strong data-about-count="100">100</strong><span>Years of the thump</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="about-purpose" aria-labelledby="purpose-title">
+    <div class="container">
+        <header class="about-purpose-heading">
+            <span class="about-section-label">What drives us</span>
+            <h2 id="purpose-title">Vision & mission</h2>
+        </header>
+        <div class="purpose-grid">
+            <article class="purpose-card about-reveal">
+                <img src="{{ url_for('static', filename='images/about/vision.jpg') }}" alt="Royal Enfield custom motorcycle vision" loading="lazy">
+                <div class="purpose-card-copy">
+                    <span>01 / Vision</span>
+                    <h3>To make pure motorcycling accessible to every rider.</h3>
+                    <p>We create motorcycles that inspire people to ride more, explore further and build a lifelong connection with the road.</p>
+                </div>
+            </article>
+            <article class="purpose-card about-reveal">
+                <img src="{{ url_for('static', filename='images/about/mission.jpg') }}" alt="Royal Enfield rider community mission" loading="lazy">
+                <div class="purpose-card-copy">
+                    <span>02 / Mission</span>
+                    <h3>To preserve character while advancing the ride.</h3>
+                    <p>Every model balances timeless design, dependable performance and thoughtful innovation for the modern rider.</p>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="about-bikes" aria-labelledby="about-bikes-title">
+    <div class="container">
+        <header class="about-bikes-heading">
+            <div>
+                <span class="about-section-label">The motorcycles</span>
+                <h2 id="about-bikes-title">Icons of the road</h2>
+            </div>
+            <p>Three distinct personalities. One unmistakable Royal Enfield spirit.</p>
+        </header>
+        <div class="about-bike-grid">
+            <article class="about-bike-card about-reveal">
+                <div class="about-bike-image">
+                    <img src="{{ url_for('static', filename='images/about/classic350.jpg') }}" alt="Royal Enfield Classic 350" loading="lazy">
+                    <span>01</span>
+                </div>
+                <div class="about-bike-copy">
+                    <h3>Classic 350</h3>
+                    <p>Timeless form, refined J-platform performance and the unmistakable Royal Enfield character.</p>
+                    <a href="{{ url_for('models') }}">Discover Classic 350 <span>→</span></a>
+                </div>
+            </article>
+            <article class="about-bike-card about-reveal">
+                <div class="about-bike-image">
+                    <img src="{{ url_for('static', filename='images/about/bullet350.jpg') }}" alt="Royal Enfield Bullet 350" loading="lazy">
+                    <span>02</span>
+                </div>
+                <div class="about-bike-copy">
+                    <h3>Bullet 350</h3>
+                    <p>An enduring silhouette with a familiar thump—built to carry the legend forward.</p>
+                    <a href="{{ url_for('models') }}">Discover Bullet 350 <span>→</span></a>
+                </div>
+            </article>
+            <article class="about-bike-card about-reveal">
+                <div class="about-bike-image">
+                    <img src="{{ url_for('static', filename='images/about/hunter350.jpg') }}" alt="Royal Enfield Hunter 350" loading="lazy">
+                    <span>03</span>
+                </div>
+                <div class="about-bike-copy">
+                    <h3>Hunter 350</h3>
+                    <p>Light, agile and modern—made for city streets and spontaneous detours.</p>
+                    <a href="{{ url_for('models') }}">Discover Hunter 350 <span>→</span></a>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="about-gallery" aria-labelledby="gallery-title">
+    <div class="container">
+        <header class="about-gallery-heading">
+            <span class="about-section-label">Life on two wheels</span>
+            <h2 id="gallery-title">Rides, roads & stories</h2>
+        </header>
+        <div class="about-gallery-grid">
+            {% for i in range(1, 5) %}
+            <button class="about-gallery-item about-reveal" type="button" data-gallery-image="{{ url_for('static', filename='images/about/gallery/gallery-' ~ i ~ '.jpg') }}" aria-label="Open gallery image {{ i }}">
+                <img src="{{ url_for('static', filename='images/about/gallery/gallery-' ~ i ~ '.jpg') }}" alt="Royal Enfield riding community gallery image {{ i }}" loading="lazy">
+                <span>View image</span>
+            </button>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="about-cta" aria-labelledby="about-cta-title">
+    <div class="container about-cta-content">
+        <span>Make the next chapter yours</span>
+        <h2 id="about-cta-title">Your journey starts here.</h2>
+        <a href="{{ url_for('test_ride') }}" class="btn about-cta-btn">Book a test ride</a>
+    </div>
+</section>
+
+<div class="about-lightbox" id="about-lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Gallery image viewer">
+    <button type="button" class="about-lightbox-close" aria-label="Close gallery">&times;</button>
+    <img src="" alt="" class="about-lightbox-image">
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/about.js') }}"></script>
+{% endblock %}

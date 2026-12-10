@@ -1,0 +1,197 @@
+.test-ride-section { padding: 80px 0; }
+
+.test-ride-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+}
+
+.test-ride-info { padding-right: 40px; }
+
+.test-ride-intro {
+    color: var(--color-text-light);
+    font-size: 1.125rem;
+    line-height: 1.8;
+    margin-bottom: 40px;
+}
+
+.test-ride-benefits { margin-bottom: 40px; }
+
+.benefit {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.benefit-icon {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(196, 30, 58, 0.1);
+    border-radius: var(--radius-md);
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
+.benefit-content h3 {
+    font-size: 1.125rem;
+    margin-bottom: 6px;
+}
+
+.benefit-content p {
+    color: var(--color-text-light);
+    margin: 0;
+    font-size: 0.9375rem;
+}
+
+.requirements h3 {
+    margin-bottom: 20px;
+    font-size: 1.25rem;
+}
+
+.requirements ul { list-style: none; }
+
+.requirements li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    color: var(--color-text-light);
+    border-bottom: 1px solid var(--color-light-gray);
+}
+
+.requirements li:last-child { border-bottom: none; }
+
+.requirements svg {
+    color: var(--color-success);
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.test-ride-form-container {
+    background: var(--color-white);
+    padding: 40px;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--color-light-gray);
+    position: sticky;
+    top: 100px;
+}
+
+.test-ride-form .form-title {
+    font-size: 1.5rem;
+    margin-bottom: 24px;
+}
+
+.test-ride-form .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.test-ride-form .form-group { margin-bottom: 20px; }
+
+.test-ride-form .form-group.full-width { grid-column: 1 / -1; }
+
+.test-ride-form label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: var(--color-text);
+}
+
+.test-ride-form input,
+.test-ride-form select,
+.test-ride-form textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid var(--color-light-gray);
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    background: var(--color-white);
+    color: var(--color-text);
+    transition: all var(--transition-fast);
+}
+
+.test-ride-form input:focus,
+.test-ride-form select:focus,
+.test-ride-form textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(196, 30, 58, 0.15);
+}
+
+.test-ride-form input.error,
+.test-ride-form select.error,
+.test-ride-form textarea.error {
+    border-color: var(--color-error);
+}
+
+.test-ride-form .btn-full { width: 100%; margin-top: 8px; }
+
+.form-disclaimer {
+    margin-top: 16px;
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+    text-align: center;
+}
+
+.form-disclaimer a { color: var(--color-primary); }
+
+.test-ride-process { padding: 80px 0; background: var(--color-off-white); }
+
+.process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.process-step { text-align: center; padding: 0 16px; }
+
+.step-number {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-primary);
+    color: var(--color-white);
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-md);
+}
+
+.process-step h3 {
+    font-size: 1.125rem;
+    margin-bottom: 12px;
+}
+
+.process-step p {
+    color: var(--color-text-light);
+    font-size: 0.9375rem;
+    margin: 0;
+}
+
+@media (max-width: 1024px) {
+    .test-ride-grid { grid-template-columns: 1fr; gap: 40px; }
+    .test-ride-info { padding-right: 0; }
+    .test-ride-form-container { position: static; }
+    .process-steps { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+}
+
+@media (max-width: 768px) {
+    .test-ride-section { padding: 60px 0; }
+    .test-ride-form .form-row { grid-template-columns: 1fr; }
+    .test-ride-form-container { padding: 24px; }
+    .test-ride-form .btn-full { padding: 16px; }
+    .process-steps { grid-template-columns: 1fr; gap: 24px; }
+    .test-ride-process { padding: 60px 0; }
+    .benefit { flex-direction: column; text-align: center; align-items: center; }
+    .benefit-icon { margin-bottom: 12px; }
+}

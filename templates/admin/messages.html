@@ -1,0 +1,85 @@
+{% extends 'admin/base.html' %}
+
+{% block admin_title %}Contact Messages{% endblock %}
+
+{% block admin_content %}
+<div class="admin-page">
+    <div class="page-header">
+        <h1>Contact Messages</h1>
+        <p>Manage customer inquiries and messages</p>
+    </div>
+    
+    <div class="filters-bar">
+        <div class="filter-group">
+            <label for="message-status-filter" class="visually-hidden">Filter by status</label>
+            <select id="message-status-filter" class="filter-select">
+                <option value="">All Messages</option>
+                <option value="unread">Unread</option>
+                <option value="read">Read</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label for="message-search" class="visually-hidden">Search messages</label>
+            <input type="search" id="message-search" class="filter-input" placeholder="Search by name, email, subject...">
+        </div>
+    </div>
+    
+    <div class="table-responsive">
+        <table class="admin-table" id="messages-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Subject</th>
+                    <th>Message Preview</th>
+                    <th>Received</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for message in messages %}
+                <tr data-status="{{ 'unread' if not message.is_read else 'read' }}" class="{{ 'unread' if not message.is_read else '' }}">
+                    <td>#{{ message.id }}</td>
+                    <td>{{ message.name }}</td>
+                    <td>{{ message.email }}</td>
+                    <td>{{ message.phone or '-' }}</td>
+                    <td>{{ message.subject or 'General Inquiry' }}</td>
+                    <td class="message-preview">{{ message.message[:100] }}{% if message.message|length > 100 %}...{% endif %}</td>
+                    <td>{{ message.created_at.strftime('%d %b %Y %I:%M %p') }}</td>
+                    <td>
+                        <span class="status-badge {{ 'unread' if not message.is_read else 'read' }}">
+                            {{ 'Unread' if not message.is_read else 'Read' }}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn-icon view-message" data-id="{{ message.id }}" aria-label="View message"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+                            <button class="btn-icon toggle-read" data-id="{{ message.id }}" data-read="{{ message.is_read }}" aria-label="{{ 'Mark as read' if not message.is_read else 'Mark as unread' }}">{% if not message.is_read %}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>{% else %}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>{% endif %}</button>
+                            <button class="btn-icon delete-message" data-id="{{ message.id }}" aria-label="Delete message"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="pagination">
+        <button class="btn btn-outline" disabled>Previous</button>
+        <span class="page-info">Page 1 of 1</span>
+        <button class="btn btn-outline" disabled>Next</button>
+    </div>
+</div>
+
+<div id="message-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="message-modal-title" hidden>
+    <div class="modal-overlay" tabindex="-1"></div>
+    <div class="modal-content modal-lg">
+        <button class="modal-close" aria-label="Close modal">&times;</button>
+        <h2 id="message-modal-title" class="modal-title">Message Details</h2>
+        <div id="message-modal-content"></div>
+    </div>
+</div>
+{% endblock %}

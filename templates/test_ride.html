@@ -1,0 +1,184 @@
+{% extends 'base.html' %}
+
+{% block title %}Book Test Ride - Royal Enfield Showroom{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/test-ride.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="page-hero" aria-labelledby="page-title">
+    <div class="page-hero-background">
+        <img src="{{ url_for('static', filename='images/test-ride-hero.jpg') }}" alt="" loading="eager">
+        <div class="page-hero-overlay"></div>
+    </div>
+    <div class="container">
+        <h1 id="page-title" class="page-title animate-fade-up">Book a Test Ride</h1>
+        <p class="page-subtitle animate-fade-up animate-delay-1">Experience the thump before you own it</p>
+    </div>
+</section>
+
+<section class="test-ride-section" aria-labelledby="test-ride-title">
+    <div class="container">
+        <div class="test-ride-grid">
+            <div class="test-ride-info animate-on-scroll">
+                <h2 id="test-ride-title" class="section-title">Feel the Legend</h2>
+                <p class="test-ride-intro">There's no better way to understand a Royal Enfield than to ride one. Book a test ride at our showroom and experience the legendary thump, the comfortable ergonomics, and the timeless character that has defined motorcycling for over a century.</p>
+                
+                <div class="test-ride-benefits">
+                    <article class="benefit">
+                        <div class="benefit-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                        </div>
+                        <div class="benefit-content">
+                            <h3>Flexible Timings</h3>
+                            <p>Choose a time that works for you. We're open 7 days a week.</p>
+                        </div>
+                    </article>
+                    <article class="benefit">
+                        <div class="benefit-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        </div>
+                        <div class="benefit-content">
+                            <h3>Expert Guidance</h3>
+                            <p>Our riding experts will accompany you and answer all your questions.</p>
+                        </div>
+                    </article>
+                    <article class="benefit">
+                        <div class="benefit-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        </div>
+                        <div class="benefit-content">
+                            <h3>No Obligation</h3>
+                            <p>Test ride with zero pressure. Take your time to decide.</p>
+                        </div>
+                    </article>
+                </div>
+                
+                <div class="requirements">
+                    <h3>What You Need</h3>
+                    <ul>
+                        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>Valid 2-wheeler driving license</li>
+                        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>Government-issued photo ID</li>
+                        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>Minimum age: 18 years</li>
+                        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>Helmet (we provide if needed)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="test-ride-form-container animate-on-scroll">
+                <form id="test-ride-form" class="test-ride-form" method="POST" action="{{ url_for('test_ride') }}" novalidate>
+                    <h2 class="form-title">Book Your Ride</h2>
+                    
+                    <div class="form-group">
+                        <label for="bike_id">Select Model <span class="required" aria-hidden="true">*</span></label>
+                        <select id="bike_id" name="bike_id" required aria-required="true">
+                            <option value="">Choose a bike to test ride</option>
+                            {% for bike in bikes %}
+                            <option value="{{ bike.id }}" {% if request.args.get('bike')|int == bike.id %}selected{% endif %}>
+                                {{ bike.name }} ({{ bike.model }}) - ₹{{ "{:,.0f}".format(bike.price) }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                        <span class="form-error" aria-live="polite"></span>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Full Name <span class="required" aria-hidden="true">*</span></label>
+                            <input type="text" id="name" name="name" required autocomplete="name" aria-required="true">
+                            <span class="form-error" aria-live="polite"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address <span class="required" aria-hidden="true">*</span></label>
+                            <input type="email" id="email" name="email" required autocomplete="email" aria-required="true">
+                            <span class="form-error" aria-live="polite"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Phone Number <span class="required" aria-hidden="true">*</span></label>
+                            <input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="+91 XXXXX XXXXX" aria-required="true">
+                            <span class="form-error" aria-live="polite"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="preferred_date">Preferred Date <span class="required" aria-hidden="true">*</span></label>
+                            <input type="date" id="preferred_date" name="preferred_date" required aria-required="true" min="{{ (datetime.now() + timedelta(days=1)).strftime('%Y-%m-%d') }}">
+                            <span class="form-error" aria-live="polite"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="preferred_time">Preferred Time <span class="required" aria-hidden="true">*</span></label>
+                            <select id="preferred_time" name="preferred_time" required aria-required="true">
+                                <option value="">Select time</option>
+                                <option value="09:00">9:00 AM</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="11:00">11:00 AM</option>
+                                <option value="12:00">12:00 PM</option>
+                                <option value="14:00">2:00 PM</option>
+                                <option value="15:00">3:00 PM</option>
+                                <option value="16:00">4:00 PM</option>
+                                <option value="17:00">5:00 PM</option>
+                                <option value="18:00">6:00 PM</option>
+                            </select>
+                            <span class="form-error" aria-live="polite"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Additional Notes</label>
+                        <textarea id="message" name="message" rows="3" placeholder="Any specific questions or requirements..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-lg btn-full">Book Test Ride</button>
+                    
+                    <p class="form-disclaimer">By submitting, you agree to our <a href="#">Privacy Policy</a> and consent to being contacted regarding your booking.</p>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="test-ride-process" aria-labelledby="process-title">
+    <div class="container">
+        <header class="section-header">
+            <h2 id="process-title" class="section-title">What Happens Next?</h2>
+        </header>
+        <div class="process-steps">
+            <article class="process-step animate-on-scroll">
+                <div class="step-number">1</div>
+                <h3>Submit Request</h3>
+                <p>Fill out the form with your preferred bike, date, and time.</p>
+            </article>
+            <article class="process-step animate-on-scroll">
+                <div class="step-number">2</div>
+                <h3>Confirmation Call</h3>
+                <p>Our team will call within 2 hours to confirm your booking.</p>
+            </article>
+            <article class="process-step animate-on-scroll">
+                <div class="step-number">3</div>
+                <h3>Visit Showroom</h3>
+                <p>Arrive 15 minutes early with your documents.</p>
+            </article>
+            <article class="process-step animate-on-scroll">
+                <div class="step-number">4</div>
+                <h3>Ride & Decide</h3>
+                <p>Experience the bike with our expert. No pressure to buy.</p>
+            </article>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/validation.js') }}"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        initTestRideForm();
+        setMinDate();
+    });
+</script>
+{% endblock %}

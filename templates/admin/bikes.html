@@ -1,0 +1,102 @@
+{% extends 'admin/base.html' %}
+
+{% block admin_title %}Manage Bikes{% endblock %}
+
+{% block admin_content %}
+<div class="admin-page">
+    <div class="page-header">
+        <div class="header-actions">
+            <h1>Manage Bikes</h1>
+            <a href="{{ url_for('admin_add_bike') }}" class="btn btn-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                Add New Bike
+            </a>
+        </div>
+        <p>Manage your motorcycle lineup</p>
+    </div>
+    
+    <div class="table-responsive">
+        <table class="admin-table" id="bikes-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Model</th>
+                    <th>Price</th>
+                    <th>Engine</th>
+                    <th>Featured</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for bike in bikes %}
+                <tr>
+                    <td>#{{ bike.id }}</td>
+                    <td>
+                        <img src="{{ bike.image_url }}" alt="{{ bike.name }}" class="table-thumb">
+                    </td>
+                    <td>{{ bike.name }}</td>
+                    <td>{{ bike.model }}</td>
+                    <td>₹{{ "{:,.0f}".format(bike.price) }}</td>
+                    <td>{{ bike.engine_cc }}cc</td>
+                    <td>
+                        <label class="toggle-switch">
+                            <input type="checkbox" {% if bike.is_featured %}checked{% endif %} 
+                                   onchange="toggleFeatured({{ bike.id }}, this.checked)">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <a href="{{ url_for('admin_edit_bike', bike_id=bike.id) }}" class="btn-icon" aria-label="Edit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg></a>
+                            <button class="btn-icon delete-bike" data-id="{{ bike.id }}" aria-label="Delete"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_admin_js %}
+<script>
+    function toggleFeatured(bikeId, isFeatured) {
+        fetch(`/admin/bike/${bikeId}/toggle-featured`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' }
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (!data.success) {
+                alert('Failed to update');
+                location.reload();
+            }
+        })
+        .catch(err => {
+            console.error(err);
+            location.reload();
+        });
+    }
+
+    document.querySelectorAll('.delete-bike').forEach(btn => {
+        btn.addEventListener('click', () => {
+            if (!confirm('Delete this bike? This cannot be undone.')) return;
+            const bikeId = btn.dataset.id;
+            
+            fetch(`/admin/bike/${bikeId}`, { method: 'DELETE' })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        btn.closest('tr').remove();
+                    } else {
+                        alert('Failed to delete');
+                    }
+                })
+                .catch(err => console.error(err));
+        });
+    });
+</script>
+{% endblock %}

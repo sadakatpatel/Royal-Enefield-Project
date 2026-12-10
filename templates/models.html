@@ -1,0 +1,195 @@
+{% extends 'base.html' %}
+
+{% block title %}Our Models - Royal Enfield Showroom{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/models.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="models-hero" aria-labelledby="models-title">
+    <div class="models-hero-backdrop" aria-hidden="true"></div>
+    <div class="container models-hero-layout">
+        <div class="models-hero-copy">
+            <span class="models-kicker">Royal Enfield motorcycle range</span>
+            <h1 id="models-title">Find the one<br>that feels <em>yours.</em></h1>
+            <p>Explore every model, compare specifications, choose a colour and discover the Royal Enfield made for your road.</p>
+            <a href="#model-range" class="btn models-hero-btn">Explore all models</a>
+        </div>
+        <div class="models-hero-number" aria-hidden="true">
+            <span>01</span>
+            <small>Models / 03</small>
+        </div>
+    </div>
+</section>
+
+<section class="models-range" id="model-range" aria-labelledby="range-title">
+    <div class="container">
+        <header class="models-range-header">
+            <div>
+                <span class="models-section-label">The motorcycle range</span>
+                <h2 id="range-title">Choose your character</h2>
+            </div>
+            <p>Every Royal Enfield has its own personality. Filter by family or compare models side by side.</p>
+        </header>
+
+        <div class="models-filter" role="group" aria-label="Filter motorcycle categories">
+            <button type="button" class="models-filter-btn active" data-filter="all">All models</button>
+            <button type="button" class="models-filter-btn" data-filter="classic">Classic</button>
+            <button type="button" class="models-filter-btn" data-filter="bullet">Bullet</button>
+            <button type="button" class="models-filter-btn" data-filter="hunter">Hunter</button>
+        </div>
+
+        <div class="models-grid" id="models-grid">
+            {% for bike in bikes %}
+            {% set details = model_details.get(bike.name, {}) %}
+            <article class="model-showcase-card"
+                     data-category="{{ details.get('category', bike.model.lower().replace(' ', '-')) }}"
+                     data-purpose="{{ details.get('purpose', [])|join(',') }}"
+                     data-name="{{ bike.name }}"
+                     data-price="{{ bike.price }}"
+                     data-engine="{{ bike.engine_cc }}"
+                     data-mileage="{{ bike.mileage }}"
+                     data-weight="{{ details.get('specs', {}).get('weight', '-') }}"
+                     data-seat="{{ details.get('specs', {}).get('seat_height', '-') }}"
+                     data-power="{{ details.get('specs', {}).get('power', '-') }}"
+                     data-torque="{{ details.get('specs', {}).get('torque', '-') }}">
+                <div class="model-showcase-image">
+                    <img src="{{ bike.image_url }}" alt="{{ bike.name }}" loading="lazy">
+                    <span class="model-showcase-index">{{ loop.index|string + ' / 03' }}</span>
+                    {% if bike.is_featured %}<span class="model-showcase-featured">Featured</span>{% endif %}
+                    <button type="button" class="model-360-btn"
+                            data-frame-prefix="{{ details.get('frame_prefix', '') }}"
+                            data-frame-suffix="{{ details.get('frame_suffix', '.png') }}"
+                            data-frame-start="{{ details.get('frame_start', 1) }}"
+                            data-frame-pad="{{ details.get('frame_pad', 0) }}"
+                            data-frame-count="{{ details.get('frame_count', 36) }}"
+                            data-bike-name="{{ bike.name }}">
+                        360° View
+                    </button>
+                </div>
+                <div class="model-showcase-content">
+                    <div class="model-showcase-title-row">
+                        <div>
+                            <span class="model-showcase-family">{{ details.get('category', 'Royal Enfield')|title }} series</span>
+                            <h3>{{ bike.name }}</h3>
+                        </div>
+                        <span class="model-showcase-rating">★ {{ bike.rating }}</span>
+                    </div>
+                    <p class="model-showcase-tagline">{{ details.get('tagline', bike.description) }}</p>
+                    <div class="model-showcase-specs">
+                        <span><small>Engine</small>{{ bike.engine_cc }} cc</span>
+                        <span><small>Mileage</small>{{ bike.mileage }}</span>
+                        <span><small>Power</small>{{ details.get('specs', {}).get('power', '-') }}</span>
+                    </div>
+                    <div class="model-showcase-price">
+                        <div>
+                            <small>Starting from</small>
+                            <strong>₹{{ "{:,.0f}".format(bike.price) }}</strong>
+                            <span>Ex-showroom</span>
+                        </div>
+                        <span class="model-showcase-colours">{{ details.get('gallery', [])|length }} colours</span>
+                    </div>
+                    <div class="model-showcase-actions">
+                        <a href="{{ url_for('bike_details', bike_id=bike.id) }}" class="btn model-primary-btn">View full details</a>
+                        <button type="button" class="model-compare-add" data-bike-id="{{ bike.id }}">+ Compare</button>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="purpose-finder" aria-labelledby="purpose-title">
+    <div class="container purpose-finder-layout">
+        <div class="purpose-copy">
+            <span class="models-section-label models-section-label-light">Riding purpose finder</span>
+            <h2 id="purpose-title">Where do you want to ride?</h2>
+            <p>Choose your riding style and we will highlight the Royal Enfield that fits your journey.</p>
+            <div class="purpose-options" role="group" aria-label="Choose riding purpose">
+                <button type="button" data-purpose="city">City & daily</button>
+                <button type="button" data-purpose="touring">Long touring</button>
+                <button type="button" data-purpose="heritage">Classic heritage</button>
+            </div>
+        </div>
+        <div class="purpose-result" id="purpose-result" aria-live="polite">
+            <span class="purpose-result-label">Recommended for you</span>
+            <h3>Choose a riding purpose</h3>
+            <p>Your best match will appear here.</p>
+            <a href="#model-range" class="btn purpose-result-btn">View recommendation</a>
+        </div>
+    </div>
+</section>
+
+<section class="models-compare" aria-labelledby="compare-title">
+    <div class="container">
+        <header class="models-compare-header">
+            <div>
+                <span class="models-section-label">Bike comparison</span>
+                <h2 id="compare-title">Compare the details</h2>
+            </div>
+            <p>Select up to three motorcycles from the cards above. We will put the key specifications side by side.</p>
+        </header>
+        <div class="compare-table-wrap">
+            <table class="compare-table" id="compare-table">
+                <thead><tr><th>Specification</th><th class="compare-empty">Select a model</th><th class="compare-empty">Select a model</th><th class="compare-empty">Select a model</th></tr></thead>
+                <tbody>
+                    <tr><th>Price</th><td>—</td><td>—</td><td>—</td></tr>
+                    <tr><th>Engine</th><td>—</td><td>—</td><td>—</td></tr>
+                    <tr><th>Power</th><td>—</td><td>—</td><td>—</td></tr>
+                    <tr><th>Torque</th><td>—</td><td>—</td><td>—</td></tr>
+                    <tr><th>Mileage</th><td>—</td><td>—</td><td>—</td></tr>
+                    <tr><th>Weight</th><td>—</td><td>—</td><td>—</td></tr>
+                    <tr><th>Seat height</th><td>—</td><td>—</td><td>—</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <button type="button" class="compare-clear" id="compare-clear">Clear comparison</button>
+    </div>
+</section>
+
+<section class="dealer-section" aria-labelledby="dealer-title">
+    <div class="container dealer-layout">
+        <div class="dealer-card">
+            <span class="models-section-label models-section-label-light">Visit our showroom</span>
+            <h2 id="dealer-title">Your Royal Enfield journey starts here.</h2>
+            <p>Speak to a motorcycle specialist, explore colours, check variants and experience the ride in person.</p>
+            <div class="dealer-details">
+                <div><small>Showroom</small><strong>Royal Enfield Showroom, MG Road, Bangalore</strong></div>
+                <div><small>Open</small><strong>Mon–Sun · 9:30 AM–7:30 PM</strong></div>
+                <div><small>Call</small><strong>+91 98765 43210</strong></div>
+            </div>
+        </div>
+        <div class="dealer-cta">
+            <span>Ready to ride?</span>
+            <h3>Book your test ride</h3>
+            <p>Choose your preferred motorcycle and a convenient date with our showroom team.</p>
+            <a href="{{ url_for('test_ride') }}" class="btn dealer-book-btn">Book a test ride</a>
+        </div>
+    </div>
+</section>
+
+<div class="models-360-modal" id="models-360-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="360 degree motorcycle viewer">
+    <div class="models-360-dialog">
+        <button type="button" class="models-360-close" aria-label="Close 360 degree viewer">&times;</button>
+        <div class="models-360-head">
+            <span>360° motorcycle view</span>
+            <h2 id="models-360-title">Motorcycle</h2>
+        </div>
+        <div class="models-360-stage" id="models-360-stage">
+            <img id="models-360-image" src="" alt="">
+            <div class="models-360-hint">Drag left or right to rotate</div>
+        </div>
+        <div class="models-360-controls">
+            <button type="button" id="models-360-left" aria-label="Rotate left">←</button>
+            <span id="models-360-status">Frame 1 / 36</span>
+            <button type="button" id="models-360-right" aria-label="Rotate right">→</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/models.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,217 @@
+{% extends 'base.html' %}
+
+{% block title %}Royal Enfield - Pure Motorcycling Since 1901{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="hero" id="hero" aria-labelledby="hero-title">
+    <div class="hero-background">
+        <div class="hero-overlay"></div>
+        <div class="hero-grid-lines" aria-hidden="true"></div>
+    </div>
+
+    <div class="hero-layout container">
+        <div class="hero-content">
+            <span class="hero-eyebrow animate-fade-up">Official showroom experience</span>
+            <h1 id="hero-title" class="hero-title animate-fade-up">Built for<br><span>the long road.</span></h1>
+            <p class="hero-subtitle animate-fade-up animate-delay-1">Discover iconic motorcycles, compare every detail and book your test ride with our showroom team.</p>
+            <div class="hero-actions animate-fade-up animate-delay-2">
+                <a href="{{ url_for('models') }}" class="btn btn-primary btn-lg">Explore motorcycles</a>
+                <a href="{{ url_for('test_ride') }}" class="btn btn-hero-outline btn-lg">Book a test ride</a>
+            </div>
+            <div class="hero-trust animate-fade-up animate-delay-2" aria-label="Showroom benefits">
+                <span>Expert guidance</span>
+                <span>Easy booking</span>
+                <span>Genuine support</span>
+            </div>
+        </div>
+
+        <div class="showroom-visual animate-fade-up animate-delay-1" aria-label="Featured Royal Enfield motorcycle">
+            <div class="visual-glow" aria-hidden="true"></div>
+            {% if featured_bikes %}
+            <div class="hero-bike-image">
+                <img src="{{ featured_bikes[0].image_url }}" alt="{{ featured_bikes[0].name }}" loading="eager">
+            </div>
+            <div class="hero-bike-card">
+                <div>
+                    <span class="hero-bike-label">Featured motorcycle</span>
+                    <h2>{{ featured_bikes[0].name }}</h2>
+                </div>
+                <div class="hero-bike-price">
+                    <span>₹{{ "{:,.0f}".format(featured_bikes[0].price) }}</span>
+                    <small>Ex-showroom</small>
+                </div>
+                <div class="hero-bike-feedback">
+                    <span class="feedback-stars">★ {{ featured_bikes[0].rating }}</span>
+                    <span>{{ featured_bikes[0].review_count }} rider reviews</span>
+                    <p>{{ featured_bikes[0].feedback }}</p>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="hero-index" aria-hidden="true">01 / 03</div>
+</section>
+
+<section class="featured-section" id="featured" aria-labelledby="featured-title">
+    <div class="container">
+        <header class="section-header">
+            <h2 id="featured-title" class="section-title">Featured Models</h2>
+            <p class="section-subtitle">Handpicked legends waiting for you</p>
+        </header>
+        
+        <div class="bikes-grid" id="bikes-grid">
+            {% for bike in featured_bikes %}
+            <article class="bike-card animate-on-scroll" data-bike-id="{{ bike.id }}">
+                <div class="bike-card-image">
+                    <div class="bike-card-placeholder" aria-hidden="true">
+                        <svg viewBox="0 0 320 190">
+                            <circle cx="78" cy="128" r="48"/>
+                            <circle cx="250" cy="128" r="48"/>
+                            <path d="M78 128 144 64l60 64h46l-50-60-58-9"/>
+                            <path d="M127 58q28-24 72-12l30 17-43 26z"/>
+                            <path d="M249 128l20-42"/>
+                        </svg>
+                    </div>
+                    <img src="{{ bike.image_url }}" alt="{{ bike.name }}" loading="lazy" onerror="this.hidden=true">
+                    <div class="bike-card-overlay">
+                        <a href="{{ url_for('bike_details', bike_id=bike.id) }}" class="btn btn-primary">View Details</a>
+                        <button class="btn btn-secondary view-3d-btn" data-model-url="{{ bike.model_3d_url }}" data-bike-name="{{ bike.name }}" aria-label="View {{ bike.name }} in 3D">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                            3D View
+                        </button>
+                    </div>
+                    {% if bike.is_featured %}
+                    <span class="featured-badge">Featured</span>
+                    {% endif %}
+                </div>
+                <div class="bike-card-content">
+                    <h3 class="bike-card-title">{{ bike.name }}</h3>
+                    <p class="bike-card-model">{{ bike.model }}</p>
+                    <div class="bike-card-specs">
+                        <span class="spec"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>{{ bike.engine_cc }}cc</span>
+                        <span class="spec"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>{{ bike.mileage }}</span>
+                    </div>
+                    <div class="bike-card-price">
+                        <span class="price">₹{{ "{:,.0f}".format(bike.price) }}</span>
+                        <span class="price-label">Ex-showroom</span>
+                    </div>
+                    <div class="bike-feedback">
+                        <div class="bike-feedback-rating">
+                            <span>★ {{ bike.rating }}</span>
+                            <small>{{ bike.review_count }} rider reviews</small>
+                        </div>
+                        <p>{{ bike.feedback }}</p>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        
+        <div class="section-cta">
+            <a href="{{ url_for('models') }}" class="btn btn-secondary btn-lg">View All Models</a>
+        </div>
+    </div>
+</section>
+
+<section class="showroom-section" aria-labelledby="showroom-title">
+    <div class="container">
+        <header class="section-header showroom-heading">
+            <span class="section-kicker">Your showroom journey</span>
+            <h2 id="showroom-title" class="section-title">Everything you need to choose your ride</h2>
+            <p class="section-subtitle">From first look to first ride, our team makes the experience simple and personal.</p>
+        </header>
+        <div class="showroom-services">
+            <article class="showroom-service">
+                <span class="service-number">01</span>
+                <div>
+                    <h3>Explore the range</h3>
+                    <p>Compare engine, mileage, price and color options across every motorcycle.</p>
+                </div>
+            </article>
+            <article class="showroom-service">
+                <span class="service-number">02</span>
+                <div>
+                    <h3>Talk to an expert</h3>
+                    <p>Get clear, honest guidance from a showroom specialist who understands your riding style.</p>
+                </div>
+            </article>
+            <article class="showroom-service">
+                <span class="service-number">03</span>
+                <div>
+                    <h3>Book your test ride</h3>
+                    <p>Choose a convenient date and experience the feel, sound and character of the motorcycle.</p>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="legacy-section" id="legacy" aria-labelledby="legacy-title">
+    <div class="container">
+        <div class="legacy-content">
+            <div class="legacy-text animate-on-scroll">
+                <span class="section-tag">Our Legacy</span>
+                <h2 id="legacy-title" class="section-title">Over a Century of Pure Motorcycling</h2>
+                <p class="legacy-description">Since 1901, Royal Enfield has been crafting motorcycles that are more than machines—they're companions for life's greatest journeys. From the battlefields of World Wars to the Himalayan passes, our bikes have proven their mettle time and again.</p>
+                <div class="legacy-stats">
+                    <div class="stat">
+                        <span class="stat-number" data-count="123">0</span>
+                        <span class="stat-label">Years of Heritage</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" data-count="80">0</span>
+                        <span class="stat-label">Countries Worldwide</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" data-count="1000000">0</span>
+                        <span class="stat-label">Riders & Counting</span>
+                    </div>
+                </div>
+            </div>
+            <div class="legacy-image animate-on-scroll">
+                <img src="{{ url_for('static', filename='images/legacy.jpg') }}" alt="Royal Enfield Heritage" loading="lazy">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section" aria-labelledby="cta-title">
+    <div class="container">
+        <div class="cta-content">
+            <h2 id="cta-title" class="cta-title">Ready to Ride the Legend?</h2>
+            <p class="cta-text">Book your test ride today and experience the thump that has captivated generations.</p>
+            <a href="{{ url_for('test_ride') }}" class="btn btn-primary btn-lg">Book Test Ride Now</a>
+        </div>
+    </div>
+</section>
+
+<div id="model-3d-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-overlay" tabindex="-1"></div>
+    <div class="modal-content">
+        <button class="modal-close" aria-label="Close 3D view">&times;</button>
+        <h3 id="modal-title" class="modal-title"></h3>
+        <div class="modal-3d-container">
+            <canvas id="modal-3d-canvas"></canvas>
+            <div class="modal-3d-controls">
+                <button class="control-btn" id="rotate-left" aria-label="Rotate left"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+                <button class="control-btn" id="reset-view" aria-label="Reset view"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
+                <button class="control-btn" id="rotate-right" aria-label="Rotate right"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/three-scene.js') }}"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        initBikeCards3D();
+    });
+</script>
+{% endblock %}
