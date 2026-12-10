@@ -938,12 +938,23 @@
 }
 
 .cta-section {
-    background: var(--color-primary);
+    background:
+        radial-gradient(circle at 50% 120%, rgba(210,31,38,.34), transparent 48%),
+        #151515;
+}
+
+.cta-section .cta-title {
+    color: #fff;
+}
+
+.cta-section .cta-text {
+    color: rgba(255,255,255,.72);
 }
 
 .cta-section .btn-primary {
-    background: #111;
-    border-color: #111;
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #fff;
 }
 
 .cta-section .btn-primary:hover {
