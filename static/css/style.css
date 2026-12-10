@@ -696,14 +696,18 @@ input, select, textarea {
     background: rgba(255, 255, 255, 0.08);
 }
 
+.nav-actions .btn-secondary,
 .nav-actions .btn-outline {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
     color: var(--color-white);
-    border-color: rgba(255, 255, 255, 0.38);
 }
 
+.nav-actions .btn-secondary:hover,
 .nav-actions .btn-outline:hover {
     background: var(--color-white);
-    color: var(--color-secondary);
+    border-color: var(--color-white);
+    color: var(--color-secondary-dark);
 }
 
 .hamburger-line { background: var(--color-white); }
